@@ -1,4 +1,4 @@
-# ai-football-predictions
+# AI Football Predictions - Python
 
 **Fixture probabilities computed from a decade of matches, explained by the model of your choice,
 and scored against what actually happened.**
@@ -29,6 +29,9 @@ is driving them. That is the part it is genuinely good at.
 **It works with no AI key at all.** The numbers are the product.
 
 ---
+
+<img width="655" height="950" alt="image" src="https://github.com/user-attachments/assets/d07a3828-275c-4027-9234-4cc4dc522703" />
+
 
 ## Getting started
 
@@ -65,6 +68,9 @@ No ids to look up. Start from a date and it reads what is actually playing.
 
   ↑↓ to move · enter to choose · q to quit
 ```
+
+<img width="596" height="656" alt="image" src="https://github.com/user-attachments/assets/7254bebc-aa75-4b12-ac44-2fcf4d6260f8" />
+
 
 Menus move with the arrow keys, and typing a letter jumps to the next option starting with it.
 Where a terminal will not allow that — piped, cron, no tty — it falls back to a numbered list.
