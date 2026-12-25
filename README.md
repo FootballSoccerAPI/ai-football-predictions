@@ -9,7 +9,7 @@ python3 predict.py
 
 No dependencies. Standard library only, so it will still run in five years.
 
-Built on [footballsoccerapi.com](https://footballsoccerapi.com) — 680,000 matches back to 2012
+Built on [footballsoccerapi.com](https://footballsoccerapi.com), 680,000 matches back to 2012
 across 158 countries, with kickoff prices, team statistics, lineups and travel distances.
 
 ---
@@ -20,7 +20,7 @@ across 158 countries, with kickoff prices, team statistics, lineups and travel d
 
 Ask Claude or GPT for a win percentage and you get a confident figure with nothing behind it.
 Language models are fluent about likelihood and poor at estimating it, which is what makes them
-dangerous here — the answer *sounds* right.
+dangerous here: the answer *sounds* right.
 
 So the numbers come from a Poisson model you can read in about a hundred lines, fitted on real
 matches. The language model is handed those numbers along with the form behind them and asked what
@@ -47,7 +47,7 @@ remembered.
 **A free key takes a minute and needs no card:**
 [footballsoccerapi.com/free-key](https://footballsoccerapi.com/free-key)
 
-A free key runs everything here, but it cannot check the model against the market — kickoff prices
+A free key runs everything here, but it cannot check the model against the market: kickoff prices
 are on the paid tiers. The tool says so before it does any work rather than after printing a table.
 
 ---
@@ -73,7 +73,7 @@ No ids to look up. Start from a date and it reads what is actually playing.
 
 
 Menus move with the arrow keys, and typing a letter jumps to the next option starting with it.
-Where a terminal will not allow that — piped, cron, no tty — it falls back to a numbered list.
+Where a terminal will not allow that (piped, cron, no tty), it falls back to a numbered list.
 
 Then it lists the competitions playing that day, and the fixtures with their real match ids:
 
@@ -96,7 +96,7 @@ python3 predict.py mt_02Z5WPQ
 
 ## What comes back
 
-**The working** — model against market, the difference in percentage points, and where the two
+**The working**: model against market, the difference in percentage points, and where the two
 disagree by enough to name.
 
 ```
@@ -114,7 +114,7 @@ disagree by enough to name.
   ├──────────────────────────────────────────────────────────────────────┤
   │ BACK home      at 2.4    model is 4.8 pts above the price            │
   ├──────────────────────────────────────────────────────────────────────┤
-  │ ● Fitted on 380 matches — solid                                      │
+  │ ● Fitted on 380 matches - solid                                      │
   │   from League One 2026                                               │
   └──────────────────────────────────────────────────────────────────────┘
 ```
@@ -122,7 +122,7 @@ disagree by enough to name.
 **Three reasons** from your chosen model, each citing a figure from the form rather than restating
 the probabilities.
 
-**The call, and how the match itself might go** — likeliest scorelines, expected goals, and where
+**The call, and how the match itself might go**: likeliest scorelines, expected goals, and where
 the data exists, corners, cards, fouls and shots with rough ranges.
 
 ```
@@ -132,13 +132,13 @@ the data exists, corners, cards, fouls and shots with rough ranges.
   │ Stevenage  45.6%                                                     │
   │ then Luton at 27.6%, Draw at 26.8%                                   │
   │                                                                      │
-  │ A clear lean — 18.0 points between the top two                       │
+  │ A clear lean - 18.0 points between the top two                       │
   ├──────────────────────────────────────────────────────────────────────┤
   │ Likeliest scores                                                     │
   │   1-1   ██████████████████████  11.4%                                │
   │   2-1   ███████████████████░░░   9.8%                                │
   │                                                                      │
-  │ The likeliest is only 11% — exact scores are hard.                   │
+  │ The likeliest is only 11% - exact scores are hard.                   │
   ├──────────────────────────────────────────────────────────────────────┤
   │ Goals         2.9  (1–4)        over 2.5 52%                         │
   │ Corners      10.4  (7–13)                                            │
@@ -158,7 +158,7 @@ form rather than counting last August the same as last week.
 
 **Rest days.** A side playing two days after their last match is marked down a little.
 
-**Travel — specifically this club, on trips this long, lately.** Not "does distance matter" in
+**Travel, specifically this club, on trips this long, lately.** Not "does distance matter" in
 general; we [tested that](https://github.com/FootballSoccerAPI/football-travel) and found the market
 already prices it. This asks how *this* club has fared on journeys of roughly this length recently,
 against their away record overall.
@@ -166,7 +166,7 @@ against their away record overall.
 **Shrinkage.** A club with four recent matches is pulled toward the average rather than handed a
 strength off one good week.
 
-Adjustments are deliberately small — a point or two. A model that swung ten points on three days
+Adjustments are deliberately small: a point or two. A model that swung ten points on three days
 rest would be inventing a certainty nobody has. Every adjustment is named in the output, because an
 unexplained one is indistinguishable from a bug.
 
@@ -179,7 +179,7 @@ own records: one scores freely in Malaysia, the other less often against Premier
 and pooling them makes the weaker league's club look better. Confidently, and completely wrongly.
 
 Doing it properly needs a measure of league strength this does not have. So it says so and shows
-the market price instead — the market can compare across leagues; a Poisson fit on eighty matches
+the market price instead: the market can compare across leagues; a Poisson fit on eighty matches
 cannot.
 
 ---
@@ -205,7 +205,7 @@ results land:
 ```
 
 **Two measures, deliberately.** Hit rate is what people ask for and is easy to flatter by only
-backing favourites. **Brier score** asks whether the probabilities themselves were right — 0.25 is
+backing favourites. **Brier score** asks whether the probabilities themselves were right: 0.25 is
 what saying "one in three" to everything gets you, and if the score comes in above that the screen
 says so rather than letting a decent hit rate hide it.
 
@@ -228,7 +228,7 @@ paying for a large model to do that is money for nothing.
 
 **On reasoning models.** MiniMax M2, the o-series and the thinking variants spend their token
 budget internally before writing anything, so a tight limit returns an empty answer. The budget
-here is generous — 32,000 for MiniMax, which bills per request on a plan, and 4,000 for the others,
+here is generous: 32,000 for MiniMax, which bills per request on a plan, and 4,000 for the others,
 which bill per token. Both adjustable in the menu, and it tells you which billing model applies
 before you change it.
 
@@ -240,7 +240,7 @@ before you change it.
 python3 predict.py mt_02Z5WPQ --json
 ```
 
-Everything the pretty output shows, including how it was fitted — because a probability without its
+Everything the pretty output shows, including how it was fitted, because a probability without its
 provenance is what this exists not to produce.
 
 ```json
@@ -256,8 +256,8 @@ provenance is what this exists not to produce.
 }
 ```
 
-A fixture that cannot be priced comes back as `"priced": false` with a `reason` — `cross_league`,
-`not_enough_history` or `no_record` — rather than vanishing or carrying an invented number.
+A fixture that cannot be priced comes back as `"priced": false` with a `reason` (`cross_league`,
+`not_enough_history` or `no_record`) rather than vanishing or carrying an invented number.
 
 ---
 
@@ -289,6 +289,8 @@ matches says nothing about whether any single price is wrong, which is where mon
 ## Licence
 
 MIT.
+
+Questions: [support](https://footballsoccerapi.com/support). Every field: [documentation](https://footballsoccerapi.com/documentation).
 
 Also from us: [the PHP client](https://github.com/FootballSoccerAPI/footballsoccerapi-php),
 [the Python client](https://github.com/FootballSoccerAPI/footballsoccerapi-python) and

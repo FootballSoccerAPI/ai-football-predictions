@@ -1,6 +1,6 @@
 """Arrow-key menus, when the terminal allows it.
 
-Falls back to a numbered list whenever raw mode is not available — piped
+Falls back to a numbered list whenever raw mode is not available, piped
 output, a dumb terminal, Windows without a tty, or anything that raises on
 the way in. The fallback is not a lesser path to be embarrassed about: a
 script being run from cron should print a list and read a line, not try to
@@ -32,7 +32,7 @@ def _can_raw() -> bool:
 def _read_key() -> str:
     """One keypress, including the arrows.
 
-    An arrow arrives as three bytes — escape, bracket, letter — so the escape
+    An arrow arrives as three bytes, escape, bracket, letter, so the escape
     has to be followed rather than treated as a cancel.
     """
     import termios

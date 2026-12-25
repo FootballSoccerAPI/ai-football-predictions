@@ -64,8 +64,8 @@ class Api:
         now = time.time()
         self._recent = [t for t in self._recent if now - t < 60]
 
-        # Leave a tenth of the allowance spare so a burst elsewhere — a cron
-        # job, another terminal — does not push us over.
+        # Leave a tenth of the allowance spare so a burst elsewhere, a cron
+        # job, another terminal, does not push us over.
         ceiling = max(1, int(self.per_minute * 0.9))
 
         if len(self._recent) >= ceiling:
@@ -119,7 +119,8 @@ class Api:
             url += "?" + urllib.parse.urlencode(clean)
 
         req = urllib.request.Request(
-            url, headers={"X-API-Key": self.key, "Accept": "application/json"}
+            url, headers={"X-API-Key": self.key, "Accept": "application/json",
+                          "User-Agent": "ai-football-predictions/1.0"}
         )
 
         try:
@@ -143,8 +144,8 @@ class Api:
                             f"you have {detail.get('your_plan', 'none')}.")
 
             raise ApiError(err.code, message, detail) from err
-        except urllib.error.URLError as err:
-            raise ApiError(0, f"Could not reach the API: {err.reason}") from err
+        except OSError as err:  # no connection, or one that went quiet part way
+            raise ApiError(0, f"Could not reach the API: {getattr(err, 'reason', err)}") from err
 
         self._recent.append(time.time())
 
@@ -162,7 +163,7 @@ class Api:
         where it stopped rather than starting again.
         """
         cursor = None
-        params.setdefault("limit", 500)
+        params.setdefault("limit", 100)
 
         while True:
             page = self.get(path, cursor=cursor, **params)
@@ -170,9 +171,11 @@ class Api:
             for row in page["data"] or []:
                 yield row
 
-            cursor = page["meta"].get("next_cursor")
-            if not cursor:
+            following = page["meta"].get("next_cursor")
+            # The same cursor twice would go round for ever.
+            if not following or following == cursor:
                 return
+            cursor = following
 
     # ------------------------------------------------------------ the key
 

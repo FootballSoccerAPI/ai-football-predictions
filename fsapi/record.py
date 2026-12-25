@@ -2,7 +2,7 @@
 
 A tool that prints a probability and forgets it can never be shown to work.
 This writes each one down with the fixture and the kickoff, and grades them
-once the results exist — which is the only way to say whether any of it is
+once the results exist, which is the only way to say whether any of it is
 worth trusting, and the only honest basis for selling it.
 
 One line per prediction, appended. A file that is only ever added to cannot
@@ -72,7 +72,7 @@ def score(api) -> Dict[str, Any]:
     Two measures, because one is not enough. Hit rate is what people ask for
     and is easy to game by only predicting favourites. Brier score measures
     whether the probabilities themselves were right, which is the harder and
-    more useful question — lower is better, and 0.25 is what you get by saying
+    more useful question, lower is better, and 0.25 is what you get by saying
     "one in three" to everything.
     """
     rows = load()

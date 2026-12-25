@@ -6,7 +6,7 @@ every input is a row you can look at.
 
 Deliberately simple, and deliberately not hidden. A model nobody can inspect
 is a model nobody should trust, and the honest comparison is not against a
-better model — it is against the market price, which is on the same rows.
+better model, it is against the market price, which is on the same rows.
 """
 
 from __future__ import annotations
@@ -46,7 +46,7 @@ def strengths(matches: List[Dict[str, Any]], half_life: int = 12) -> Dict[str, A
 
     A result from forty games ago should not count the same as last week, so
     every match carries a weight that halves each `half_life` matches back.
-    Twelve is about a third of a season — recent enough to follow form, long
+    Twelve is about a third of a season, recent enough to follow form, long
     enough not to overreact to one bad afternoon.
 
     Every figure below is a weighted average: the counts are sums of weights
@@ -111,7 +111,7 @@ def situation(matches: List[Dict[str, Any]], team_id, km: float,
               rest_days: Optional[int]) -> Dict[str, Any]:
     """How this club has done in this sort of situation lately.
 
-    Not "does travel matter in general" — the travel study answered that and
+    Not "does travel matter in general", the travel study answered that and
     found the market already prices it. This is narrower and more useful: how
     has *this* club done on trips of about this length, and on about this much
     rest, weighted so recent evidence counts for more.
@@ -237,7 +237,7 @@ def edge(p: float, price: Optional[float], book: float = 1.0) -> Optional[float]
     return (p - implied) * 100
 
 def from_clubs(api, home_id, away_id, matches: int = 40) -> tuple:
-    """Fit on the two clubs' own recent matches — when that is honest.
+    """Fit on the two clubs' own recent matches, when that is honest.
 
     Fitting on the competition breaks the moment a cup is involved, because a
     club new to it has no history there. So each club's last N matches are
@@ -250,7 +250,7 @@ def from_clubs(api, home_id, away_id, matches: int = 40) -> tuple:
 
     Manchester United against Sabah FA is the case that proves it. Sabah score
     freely in Malaysia; United score less often against Premier League
-    defences. Pool the two and the arithmetic makes Sabah the better side —
+    defences. Pool the two and the arithmetic makes Sabah the better side,
     confidently, and completely wrongly.
 
     So a fixture between clubs with no competition in common is refused. The
@@ -258,7 +258,7 @@ def from_clubs(api, home_id, away_id, matches: int = 40) -> tuple:
     league strength that this does not have, and a confident wrong number is
     worse than no number.
 
-    Returns (pool, strengths, counts, shared) — shared being False when the two
+    Returns (pool, strengths, counts, shared), shared being False when the two
     clubs have not met the same opposition.
     """
     pool = []
@@ -312,8 +312,8 @@ def context(pool: list, home_id, away_id, home_name: str, away_name: str) -> dic
     """The evidence behind the numbers.
 
     A model handed only probabilities can do nothing but restate them, which
-    reads as padding. Handed the form underneath — recent results, goals, home
-    and away splits, previous meetings — it can say why, and that is the part
+    reads as padding. Handed the form underneath, recent results, goals, home
+    and away splits, previous meetings, it can say why, and that is the part
     worth reading.
     """
     def side(tid):
@@ -364,7 +364,7 @@ def context(pool: list, home_id, away_id, home_name: str, away_name: str) -> dic
         return {
             "played": n,
             "record": f"{w}W {d}D {l}L",
-            "form": "".join(form) or "—",
+            "form": "".join(form) or "-",
             "goals_for_per_game": round(gf / n, 2) if n else None,
             "goals_against_per_game": round(ga / n, 2) if n else None,
             "home_points_per_game": round(home_pts / home_n, 2) if home_n else None,
@@ -394,7 +394,7 @@ def scorelines(home_id, away_id, s: dict, top: int = 5) -> list:
     """The likeliest exact scores.
 
     The same Poisson grid the win probabilities come from, read a different
-    way. Nothing new is fetched and nothing new is assumed — it is the same
+    way. Nothing new is fetched and nothing new is assumed, it is the same
     arithmetic answering a different question, which is the honest way to say
     more without claiming more.
     """
@@ -420,7 +420,7 @@ def match_shape(api, home_id, away_id, season=None) -> dict:
 
     These come from collected match statistics rather than from results, so
     they exist only where somebody recorded them. Where they do, they are the
-    part of a match nobody else can tell you about in advance — and unlike the
+    part of a match nobody else can tell you about in advance, and unlike the
     scoreline they are fairly stable, which is what makes a range meaningful.
 
     Both clubs' averages are added, because a match is played by two.
@@ -512,7 +512,7 @@ def table_places(api, league_id, season, home_id, away_id) -> dict:
 def travel_profile(pool: list, team_id, km: int, band: int = 120) -> dict:
     """How this club has actually done on trips like this one.
 
-    Not "does travel matter" in general — our own study found the market has
+    Not "does travel matter" in general, our own study found the market has
     that priced. This is narrower and more useful: how has *this* club fared
     on journeys of roughly this length lately, against how they do at home.
 
@@ -593,7 +593,7 @@ def adjust(p: dict, home_rest: int, away_rest: int, trip: dict) -> dict:
         notes.append(f"away on {away_rest} days rest")
 
     # A club that has genuinely struggled on trips this long gets marked down
-    # for it — but only where there are enough of them to mean anything.
+    # for it, but only where there are enough of them to mean anything.
     if trip and trip.get("similar_ppg") is not None and trip.get("away_ppg"):
         gap = trip["similar_ppg"] - trip["away_ppg"]
 

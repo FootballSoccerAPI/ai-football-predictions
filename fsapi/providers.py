@@ -40,7 +40,7 @@ PROVIDERS: Dict[str, Dict[str, Any]] = {
     },
     "minimax": {
         "label": "MiniMax",
-        # api.minimax.io, not api.minimax.chat — the second is a different
+        # api.minimax.io, not api.minimax.chat, the second is a different
         # service and answers with an invalid-key error whatever you send it,
         # which is a confusing way to find out you had the wrong host.
         "url": "https://api.minimax.io/v1/text/chatcompletion_v2",
@@ -49,7 +49,7 @@ PROVIDERS: Dict[str, Dict[str, Any]] = {
         # thinking before it writes.
         "models": ["MiniMax-Text-01", "MiniMax-M2.7-highspeed"],
         # MiniMax bills per request on a plan rather than per token, so there
-        # is nothing to save by capping this and plenty to lose — a reasoning
+        # is nothing to save by capping this and plenty to lose, a reasoning
         # model that runs out mid-thought returns nothing at all.
         #
         # The others bill per token, so they keep a sane default. A blanket
@@ -69,7 +69,7 @@ PROVIDERS: Dict[str, Dict[str, Any]] = {
         "get_key": "https://aistudio.google.com/apikey",
     },
     "none": {
-        "label": "No model — numbers only",
+        "label": "No model - numbers only",
         "url": "",
         "models": [],
         "key_name": "",
@@ -116,8 +116,8 @@ def ask(provider: str, key: str, system: str, prompt: str,
         model: Optional[str] = None, max_tokens: Optional[int] = None) -> str:
     """One question, one answer, whichever provider is configured.
 
-    The budget is deliberately generous. Reasoning models — MiniMax M2, o-series,
-    the thinking variants — spend it internally before writing anything, so a
+    The budget is deliberately generous. Reasoning models, MiniMax M2, o-series,
+    the thinking variants, spend it internally before writing anything, so a
     tight limit gets you finish_reason "length" and an empty string rather than
     a short answer. Four thousand costs nothing on a few sentences and stops
     that happening.
@@ -161,7 +161,7 @@ def ask(provider: str, key: str, system: str, prompt: str,
         text = (msg.get("content") or "").strip()
 
         # Reasoning models return their working separately. If content is empty
-        # but there is reasoning, the answer is usually at the end of it —
+        # but there is reasoning, the answer is usually at the end of it,
         # better to show that than to report nothing.
         if not text:
             thinking = (msg.get("reasoning_content") or msg.get("reasoning") or "").strip()
@@ -175,7 +175,7 @@ def ask(provider: str, key: str, system: str, prompt: str,
                 raise ProviderError(
                     "The model used its whole budget thinking and wrote nothing. "
                     "That is a reasoning model behaving normally on too small a "
-                    "limit — try a non-reasoning model from the menu.")
+                    "limit, try a non-reasoning model from the menu.")
 
             raise ProviderError(f"The model returned an empty answer ({reason}).")
 

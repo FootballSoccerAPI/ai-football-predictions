@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""footballsoccerapi.com — fixture probabilities, explained.
+"""footballsoccerapi.com: fixture probabilities, explained.
 
     python3 predict.py
 
@@ -157,7 +157,7 @@ def setup_model(force: bool = False) -> None:
         print(f"  Get one: {spec['get_key']}")
 
         if existing:
-            print(f"  {C.GREY}One is already saved — enter to keep it.{C.RESET}")
+            print(f"  {C.GREY}One is already saved - enter to keep it.{C.RESET}")
 
         mk = ask("\n  Paste it (or enter to skip)").strip()
 
@@ -176,7 +176,7 @@ def setup_model(force: bool = False) -> None:
 
         options = [(m, m + ("   (default)" if i == 0 else ""))
                    for i, m in enumerate(models)]
-        options.append(("custom", "Something else — type the name"))
+        options.append(("custom", "Something else - type the name"))
 
         print(f"\n  {C.GREY}Currently: {current}{C.RESET}")
         chosen = choose(f"Which {spec['label']} model?", options)
@@ -224,7 +224,7 @@ def setup(force: bool = False) -> None:
             ("key",   "The footballsoccerapi.com key"),
             ("model", "The AI service and model"),
             ("both",  "Both"),
-            ("back",  "Nothing — go back"),
+            ("back",  "Nothing, go back"),
         ])
 
         if what == "back":
@@ -242,7 +242,7 @@ def spinner(label: str):
     """Something moving while a model thinks.
 
     Returns a function to call when the work is done. It waits for the drawing
-    thread to clear its own line before returning — setting a flag and carrying
+    thread to clear its own line before returning, setting a flag and carrying
     on leaves the spinner frozen on screen, which is what happened the first
     time this was written.
     """
@@ -305,7 +305,7 @@ def refuse(m: dict, why: list) -> None:
 def as_json(m: dict, p: dict, s: dict, how: str, counts: dict) -> dict:
     """The same answer, as data.
 
-    Everything the pretty output shows, in the shape a script would want —
+    Everything the pretty output shows, in the shape a script would want,
     including how it was fitted, because a probability without its provenance
     is the thing this tool exists not to produce.
     """
@@ -382,7 +382,7 @@ def price_one(api: Api, m: dict, explaining: bool = True,
         if s and not shared:
             why = ["These two have no competition in common, so their records are",
                    "against different standards of opposition. Comparing them makes",
-                   "whoever plays the weaker league look like the better side —",
+                   "whoever plays the weaker league look like the better side,",
                    "which is worse than saying nothing.",
                    "",
                    "Cross-league ties need a measure of league strength. This has none."]
@@ -508,7 +508,7 @@ def verdict(fixture: dict, p: dict, s: dict, scores: list = None,
         sure, mark = "too close to call", C.AMBER
 
     o.append(line(""))
-    o.append(line(f"{mark}{sure.capitalize()}{C.RESET} {C.GREY}— {margin:.1f} points "
+    o.append(line(f"{mark}{sure.capitalize()}{C.RESET} {C.GREY}- {margin:.1f} points "
                   f"between the top two{C.RESET}"))
 
     if call:
@@ -534,7 +534,7 @@ def verdict(fixture: dict, p: dict, s: dict, scores: list = None,
 
         o.append(line(""))
         o.append(line(f"{C.GREY}The likeliest is only "
-                      f"{scores[0]['probability'] * 100:.0f}% — exact scores are hard."
+                      f"{scores[0]['probability'] * 100:.0f}% - exact scores are hard."
                       f"{C.RESET}"))
 
     # ---- and what the game should look like
@@ -628,7 +628,7 @@ def suggest(p: dict, bf: dict, book: float) -> list:
 
 
 def ordinal(n: int) -> str:
-    """1st, 2nd, 3rd — because "position 2" reads like a database field."""
+    """1st, 2nd, 3rd, because "position 2" reads like a database field."""
     if 10 <= n % 100 <= 20:
         return f"{n}th"
     return f"{n}{ {1: 'st', 2: 'nd', 3: 'rd'}.get(n % 10, 'th') }"
@@ -657,7 +657,7 @@ def show(fixture: dict, p: dict, s: dict, year: int = 0, counts: dict = None,
         plain = _re.sub(r"\033\[[0-9;]*m", "", text)
 
         if len(plain) > W:
-            # Trimmed on the plain text, then rebuilt without colour — a cut
+            # Trimmed on the plain text, then rebuilt without colour, a cut
             # through the middle of an escape sequence prints garbage.
             text = plain[:W - 1] + "…"
             plain = text
@@ -719,7 +719,7 @@ def show(fixture: dict, p: dict, s: dict, year: int = 0, counts: dict = None,
             line += f"{implied:>9.1f}%"
             line += f"{C.edge(gap)}{gap:>+13.1f}{C.RESET}"
         else:
-            line += f"{C.GREY}{'—':>9}{'no price':>14}{C.RESET}"
+            line += f"{C.GREY}{'-':>9}{'no price':>14}{C.RESET}"
 
         o.append(row(line))
 
@@ -756,7 +756,7 @@ def show(fixture: dict, p: dict, s: dict, year: int = 0, counts: dict = None,
         if parts:
             detail += f" ({' and '.join(parts)} per club)"
 
-    o.append(row(f"{mark}●{C.RESET} Fitted on {detail} — {mark}{conf}{C.RESET}"))
+    o.append(row(f"{mark}●{C.RESET} Fitted on {detail} - {mark}{conf}{C.RESET}"))
 
     # On its own line rather than appended, where it was being cut off.
     if how:
@@ -774,7 +774,7 @@ def show(fixture: dict, p: dict, s: dict, year: int = 0, counts: dict = None,
 def explain(fixture: dict, p: dict, s: dict, ctx: dict = None) -> None:
     """Three reasons, from the form rather than the probabilities.
 
-    Given only the numbers, a model paraphrases them — which reads as padding
+    Given only the numbers, a model paraphrases them, which reads as padding
     and tells nobody anything. Given the form underneath, it can point at what
     is driving them, and that is the part worth the call.
     """
@@ -791,14 +791,14 @@ def explain(fixture: dict, p: dict, s: dict, ctx: dict = None) -> None:
         "You are given a football match, a set of probabilities that have already been "
         "computed, and the recent form behind them. Give exactly three numbered points "
         "explaining what is driving the result.\n\n"
-        "Each point should cite a specific figure — a record, a form string, goals per "
+        "Each point should cite a specific figure, a record, a form string, goals per "
         "game, a home or away split, a previous meeting, or the corner, card and foul "
         "figures if they are given. Avoid restating the "
         "probabilities, which the reader can already see, and never invent a number. Keep "
         "each point to one sentence. If the form and the probabilities disagree, say so.\n\n"
         "Write the three points as \"1.\", \"2.\", \"3.\".\n\n"
         "Then one final line beginning \"CALL:\" giving your own read in under fifteen "
-        "words — which side you would expect to come out on top and why, in one clause. "
+        "words, which side you would expect to come out on top and why, in one clause. "
         "You may disagree with the model; if you do, say so in that line."
     )
 
@@ -824,7 +824,7 @@ def explain(fixture: dict, p: dict, s: dict, ctx: dict = None) -> None:
             continue
         lines += [
             "",
-            f"{who} — {side.get('name')}",
+            f"{who} - {side.get('name')}",
             f"  last {side.get('played')}: {side.get('record')}, form {side.get('form')}",
             f"  scoring {side.get('goals_for_per_game')} a game, "
             f"conceding {side.get('goals_against_per_game')}",
@@ -928,7 +928,7 @@ def explain(fixture: dict, p: dict, s: dict, ctx: dict = None) -> None:
         print(f"\n  {C.AMBER}{spec['label']} returned an empty answer.{C.RESET}")
         print(f"  {C.GREY}The numbers above stand on their own. If it keeps happening, try "
               f"a different{C.RESET}")
-        print(f"  {C.GREY}model from the menu — some refuse tightly constrained prompts."
+        print(f"  {C.GREY}model from the menu - some refuse tightly constrained prompts."
               f"{C.RESET}")
         return ""
 
@@ -1018,7 +1018,7 @@ def plan_ok(quiet: bool = False) -> bool:
 
     The model compares itself against the market, and market prices are on the
     paid tiers. A free key still returns matches, so the tool would run and
-    print a table with an empty market column and no way to check anything —
+    print a table with an empty market column and no way to check anything,
     which looks like a working answer and is not one.
 
     So it is said plainly, once, with the link.
@@ -1139,7 +1139,7 @@ def run_predictions() -> None:
 
     if not rows:
         print(f"\n  Nothing for {day}. A free key sees the archive on a delay, so today")
-        print("  and tomorrow may be empty on one — try a date a week or two back.")
+        print("  and tomorrow may be empty on one - try a date a week or two back.")
         return
 
     # The list is kept and returned to. Making somebody choose a date again to
@@ -1252,7 +1252,7 @@ def review(api: Api) -> None:
 
     Two measures on purpose. Hit rate is what people ask for and is easy to
     flatter by only ever backing favourites. Brier score asks whether the
-    probabilities themselves were right, which is harder and more useful —
+    probabilities themselves were right, which is harder and more useful,
     lower is better, and 0.25 is what saying "one in three" to everything
     gets you.
     """
@@ -1334,7 +1334,7 @@ def main() -> None:
     # making them walk the menus again for a second fixture wastes their time.
     if args and re.fullmatch(r"mt_[0-9A-Za-z]+", args[0]):
         if not config.get("fsapi_key"):
-            print("No key yet — run without arguments once to set up.", file=sys.stderr)
+            print("No key yet - run without arguments once to set up.", file=sys.stderr)
             sys.exit(1)
 
         api = Api()
@@ -1377,7 +1377,7 @@ def main() -> None:
         sys.exit(1)
 
     print(f"\n{LINE}")
-    print("footballsoccerapi.com — fixture probabilities, explained")
+    print("footballsoccerapi.com - fixture probabilities, explained")
     print(LINE)
 
     if not config.get("fsapi_key"):
