@@ -14,6 +14,7 @@ behind it is worse than no percentage at all.
 
 from __future__ import annotations
 
+import http.client
 import json
 import urllib.error
 import urllib.request
@@ -108,8 +109,8 @@ def _post(url: str, headers: Dict[str, str], body: dict, timeout: int = 60) -> d
     except urllib.error.HTTPError as err:
         detail = err.read().decode("utf-8", "replace")[:400]
         raise ProviderError(f"{err.code} from the model: {detail}") from err
-    except urllib.error.URLError as err:
-        raise ProviderError(f"Could not reach the model: {err.reason}") from err
+    except (OSError, http.client.HTTPException) as err:  # no connection, or one that stopped part way
+        raise ProviderError(f"Could not reach the model: {getattr(err, 'reason', err)}") from err
 
 
 def ask(provider: str, key: str, system: str, prompt: str,

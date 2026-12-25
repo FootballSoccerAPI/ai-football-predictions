@@ -17,6 +17,7 @@ nothing.
 from __future__ import annotations
 
 import hashlib
+import http.client
 import json
 import time
 import urllib.error
@@ -144,7 +145,7 @@ class Api:
                             f"you have {detail.get('your_plan', 'none')}.")
 
             raise ApiError(err.code, message, detail) from err
-        except OSError as err:  # no connection, or one that went quiet part way
+        except (OSError, http.client.HTTPException) as err:  # no connection, or one that stopped part way
             raise ApiError(0, f"Could not reach the API: {getattr(err, 'reason', err)}") from err
 
         self._recent.append(time.time())
